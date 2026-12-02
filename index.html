@@ -281,13 +281,14 @@ function clauses() {
     ['5. Fixed fee.', `The Brand will pay the Creator a fixed fee of {{${usd(FEE)}}}, paid in {{two (2) installments of ${usd(FEE / 2)} (50%) each}}: the first upon signature of this Agreement by both parties, and the second once the Content is published on all four platforms.`],
     ['6. Performance commission.', `In addition to the fixed fee, the Brand will pay the Creator {{${COMMISSION}%}} of the revenue the Brand collects from each customer who signs up through the Creator's tracking link or coupon code ("Referred Customer"), for payments received during the posting period. Referred Customers and commissions are tracked and attributed by Dub Partners.`],
     ['7. Payments through Dub Partners.', 'All payments under this Agreement, including both installments of the fixed fee and all commissions, will be made exclusively through the {{Dub.co Partners portal}}. The Creator will create and keep an active partner account with valid payout details. Commissions are paid on the regular Dub payout schedule.'],
-    ['8. Disclosure.', 'The Creator will clearly disclose the paid relationship in every post (for example, using the platform\'s paid partnership label and #ad), as required by FTC guidelines and each platform\'s rules.'],
-    ['9. Content and rights.', 'The Creator owns the Content. The Creator grants the Brand a non-exclusive, worldwide license to share, repost and link to the Content on the Brand\'s own channels, crediting the Creator, during the posting period. Any use of the Content in paid advertising requires a separate written agreement.'],
-    ['10. Brand guidelines.', 'The Content will describe Marblism accurately, will not make claims the Brand has not approved, and will not include content that is unlawful or that infringes third-party rights.'],
-    ['11. Independent contractor.', 'The Creator acts as an independent contractor and is responsible for their own taxes. Nothing in this Agreement creates an employment, partnership or joint venture relationship.'],
-    ['12. Confidentiality.', 'The financial terms of this Agreement are confidential and will not be shared with third parties, except with advisors or as required by law.'],
-    ['13. Termination.', 'Either party may terminate this Agreement if the other materially breaches it and fails to cure the breach within ten (10) days of written notice. Fees and commissions already earned remain payable.'],
-    ['14. Electronic signature.', 'The parties agree to sign this Agreement electronically and recognize their electronic signatures as having the same validity as handwritten signatures, under the U.S. ESIGN Act and applicable law. Each party keeps an identical digital copy of the signed Agreement.'],
+    ['8. Failure to deliver.', `If the Creator does not deliver the script or the video by the due dates, does not publish the Content on all four platforms, or removes, hides or archives it before the one (1) year posting period ends, the Creator will {{refund in full every amount the Brand has paid}} under this Agreement (including when only the first 50% installment has been paid) and will also pay the Brand a {{fee of ${usd(5000)}}} for the damage caused by the non-compliance. The parties agree this fee is a reasonable estimate of that damage and not a penalty. Refund and fee are due within ten (10) days of the Brand's written notice, unless the Creator cures the breach within that period. This does not apply if the delay is caused by the Brand.`],
+    ['9. Disclosure.', 'The Creator will clearly disclose the paid relationship in every post (for example, using the platform\'s paid partnership label and #ad), as required by FTC guidelines and each platform\'s rules.'],
+    ['10. Content and rights.', 'The Creator owns the Content. The Creator grants the Brand a non-exclusive, worldwide license to share, repost and link to the Content on the Brand\'s own channels, crediting the Creator, during the posting period. Any use of the Content in paid advertising requires a separate written agreement.'],
+    ['11. Brand guidelines.', 'The Content will describe Marblism accurately, will not make claims the Brand has not approved, and will not include content that is unlawful or that infringes third-party rights.'],
+    ['12. Independent contractor.', 'The Creator acts as an independent contractor and is responsible for their own taxes. Nothing in this Agreement creates an employment, partnership or joint venture relationship.'],
+    ['13. Confidentiality.', 'The financial terms of this Agreement are confidential and will not be shared with third parties, except with advisors or as required by law.'],
+    ['14. Termination.', 'Either party may terminate this Agreement if the other materially breaches it and fails to cure the breach within ten (10) days of written notice. Fees and commissions already earned remain payable, except as set out in clause 8.'],
+    ['15. Electronic signature.', 'The parties agree to sign this Agreement electronically and recognize their electronic signatures as having the same validity as handwritten signatures, under the U.S. ESIGN Act and applicable law. Each party keeps an identical digital copy of the signed Agreement.'],
   ];
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -329,6 +330,7 @@ function renderContract() {
       <tr><td>Commission</td><td>${COMMISSION}% of revenue from each customer acquired with the ad</td></tr>
       <tr><td>Tracking</td><td>Unique coupon code + tracking link</td></tr>
       <tr><td>Payments</td><td>100% through the Dub.co Partners portal</td></tr>
+      <tr><td>If not delivered</td><td>Creator refunds everything paid + ${usd(5000)} fee</td></tr>
     </table>`;
   for (const [title, body] of clauses()) h += `<h3>${title}</h3><p>${fills(body)}</p>`;
   h += `<p style="margin-top:22px">The parties have read this Agreement, understand its content and sign it electronically.</p>`;
@@ -442,6 +444,7 @@ function renderPanel() {
       <li>Plus <b>${COMMISSION}%</b> of the revenue from every customer who signs up with the ad</li>
       <li>The ad includes a <b>coupon code</b> and a <b>tracking link</b></li>
       <li>All money is paid through the <b>Dub.co Partners portal</b></li>
+      <li>If the video is not delivered or comes down early, Nate <b>refunds everything paid</b> plus a <b>${usd(5000)} fee</b></li>
     </ul>
     <button class="linkbtn" id="readBtn">📄 I want to read the full agreement</button>
     <label class="check big"><input type="checkbox" id="agree" ${agreed ? 'checked' : ''}><span>Yes, I agree</span></label>
@@ -556,7 +559,7 @@ function renderCert() {
   if (!done) return;
   let h = `<h2>Electronic signature certificate</h2><p class="center muted">Sponsored Content Agreement · Marblism × Nate Jackson</p><table>`;
   h += `<tr><td>Document fingerprint (SHA-256)</td><td class="mono">${DOC_HASH}</td></tr>`;
-  h += `<tr><td>Terms</td><td>1 video on TikTok, YouTube, Instagram, Facebook · live 1 year · ${usd(FEE)} in 2 × 50% · ${COMMISSION}% commission · paid via Dub Partners</td></tr>`;
+  h += `<tr><td>Terms</td><td>1 video on TikTok, YouTube, Instagram, Facebook · live 1 year · ${usd(FEE)} in 2 × 50% · ${COMMISSION}% commission · paid via Dub Partners · non-delivery: full refund + ${usd(5000)} fee</td></tr>`;
   for (const k of ['a', 'b']) {
     const s = S.s[k], p = PARTIES[k];
     h += `<tr><td>${p.role}</td><td>${s ? `<b>${esc(s.n)}</b> · ${esc(p.org)}<br>Signed: ${fmtDT(s.at)}<br>Device: ${esc(s.d)}<br>Signed fingerprint: <span class="mono">${s.h === DOC_HASH ? 'matches ✓' : 'DOES NOT match'}</span>` : 'Pending'}</td></tr>`;
