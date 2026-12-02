@@ -8,7 +8,7 @@
 <meta name="description" content="Sponsored content agreement between Marblism LTD and Nate Jackson. Review and sign.">
 <meta property="og:title" content="Marblism × Nate Jackson · Agreement to sign">
 <meta property="og:description" content="Sponsored content agreement: 1 video on TikTok, YouTube, Instagram and Facebook. Review and sign from your phone.">
-<meta property="og:image" content="https://jesusmlpd.github.io/nate-jackson-contrato/img/logo.png">
+<meta property="og:image" content="https://jesusmlpd.github.io/nate-jackson-agreement/img/logo.png">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -198,14 +198,14 @@ table.terms td:first-child{color:var(--muted);width:38%}
   <div class="wrap">
     <img src="img/logo.png" alt="Marblism">
     <div><b>Marblism × Nate Jackson</b><small>Signing envelope · Sponsored content agreement</small></div>
-    <a class="btn sm pink cta" href="#firmar" id="topCta">Sign</a>
+    <a class="btn sm pink cta" href="#sign" id="topCta">Sign</a>
   </div>
 </header>
 
 <main class="wrap">
   <div class="steps" id="steps"></div>
 
-  <section class="panel" id="firmar"></section>
+  <section class="panel" id="sign"></section>
 
   <div id="banner"></div>
 
@@ -216,7 +216,7 @@ table.terms td:first-child{color:var(--muted);width:38%}
     <div class="doc-h"><span class="n">1</span><div><b>Sponsored Content Agreement</b><small>Signed by both parties</small></div></div>
     <div class="doc-b" id="contract"></div>
   </article>
-  <div class="noprint center"><a class="btn pink" href="#firmar">↑ Back to signing</a></div>
+  <div class="noprint center"><a class="btn pink" href="#sign">↑ Back to signing</a></div>
   </div>
 
   <article class="doc cert" id="certDoc" hidden>
@@ -428,7 +428,7 @@ function wizBar(step) {
 }
 
 function renderPanel() {
-  const who = nextSigner(), el = $('firmar');
+  const who = nextSigner(), el = $('sign');
   if (!who) return renderDone();
   const p = PARTIES[who], first = who === 'a';
   const hello = `<div class="hello"><h2>Hi ${esc(p.short)} 👋</h2>
@@ -467,7 +467,7 @@ function renderPanel() {
     <button class="linkbtn back" id="back">← Back, I want to redo my signature</button>`;
   el.innerHTML = hello + wizBar(wiz) + body;
 
-  const go = n => { wiz = n; renderPanel(); $('firmar').scrollIntoView({ behavior: 'smooth' }); };
+  const go = n => { wiz = n; renderPanel(); $('sign').scrollIntoView({ behavior: 'smooth' }); };
   if ($('back')) $('back').onclick = () => go(wiz - 1);
   if (wiz === 1) {
     $('agree').onchange = () => { agreed = $('agree').checked; $('next').disabled = !agreed; };
@@ -498,11 +498,11 @@ async function sign(who) {
   notify(who, url);
   await renderAll();
   if (who === 'a') showSendToNate(url); else openDocs(false);
-  $('firmar').scrollIntoView({ behavior: 'smooth' });
+  $('sign').scrollIntoView({ behavior: 'smooth' });
 }
 
 function showSendToNate(url) {
-  $('firmar').innerHTML = `<div class="hello"><h2>You signed, Jesus ✅</h2>
+  $('sign').innerHTML = `<div class="hello"><h2>You signed, Jesus ✅</h2>
     <p>One step left: send the agreement to Nate so he can sign.</p></div>
     <ol class="todo">
       <li>Tap <b>Copy link for Nate</b></li>
@@ -515,7 +515,7 @@ function showSendToNate(url) {
 }
 
 function renderDone() {
-  $('firmar').innerHTML = `<div class="hello"><h2>Done! Both parties signed ✅</h2>
+  $('sign').innerHTML = `<div class="hello"><h2>Done! Both parties signed ✅</h2>
     <p>The agreement is closed. Each party keeps a copy:</p></div>
     <ol class="todo">
       <li>Tap <b>Save PDF</b> and keep it</li>
